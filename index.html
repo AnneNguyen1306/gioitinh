@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm 50 Từ Vựng: EP50 - Tình yêu & Tình dục</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f5f0f0; 
+            color: #333; 
+            margin: 0; 
+            padding: 20px; 
+            font-size: 16px; 
+        }
+        .container { max-width: 95%; margin: 0 auto; } 
+        h1 { text-align: center; color: #4a1515; font-size: 1.8em; margin-bottom: 20px; line-height: 1.4;}
+        
+        /* Bảng điểm ghim trên cùng */
+        .score-banner {
+            position: sticky;
+            top: 10px;
+            background: #800000;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            z-index: 100;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* --- KHUNG CÂU HỎI --- */
+        .question-card { 
+            background: #fff; 
+            border-radius: 12px; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08); 
+            border-top: 5px solid #d35400; /* Đổi viền sang màu cam trầm */
+        }
+        .q-header { 
+            font-size: 1em; 
+            color: #000000; 
+            font-weight: bold; 
+            margin-bottom: 10px; 
+            text-transform: uppercase;
+        }
+        .q-word { 
+            font-size: 2.5em; 
+            font-weight: bold; 
+            color: #2c3e50; 
+            margin-bottom: 15px; 
+            text-align: center; 
+        }
+        
+        /* Lưới đáp án */
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 600px) { .options { grid-template-columns: 1fr; } }
+        
+        .opt-btn { 
+            padding: 15px; font-size: 1.1em; border: 2px solid #e0e6ed; 
+            border-radius: 8px; background: #fff; cursor: pointer; 
+            transition: 0.2s; text-align: center; font-weight: bold; color: #34495e;
+        }
+        .opt-btn:hover:not(:disabled) { border-color: #d35400; background: #fdf2e9; }
+        .opt-btn:disabled { cursor: default; }
+        .opt-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .opt-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        
+        /* --- KHUNG GIẢI THÍCH CHI TIẾT --- */
+        .explanation { 
+            margin-top: 15px; 
+            padding: 15px; 
+            border-radius: 8px; 
+            background: #fdfefe; 
+            border-left: 5px solid #e74c3c; 
+            line-height: 1.6;
+            animation: fadeIn 0.4s ease-in-out;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        .correct-ans { 
+            color: #c0392b; 
+            font-size: 1.3em; 
+            display: block; 
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .explanation .meaning { 
+            margin-bottom: 15px; 
+            color: #2c3e50; 
+            font-size: 1.15em; 
+        }
+        
+        /* --- KHU VỰC VÍ DỤ --- */
+        .example-box {
+            background: #f4f6f7; 
+            padding: 12px; 
+            border-radius: 6px; 
+            margin-bottom: 15px; 
+            border-left: 3px solid #3498db;
+        }
+        .example-box .ex-header strong {
+            font-size: 1.2em;
+            color: #2980b9;
+        }
+
+        .example-box .kr-ex { 
+            font-weight: bold; 
+            font-size: 1.6em; 
+            color: #2980b9;
+            margin-left: 8px; 
+        }
+
+        .example-box .vn-ex { 
+            font-size: 1.2em; 
+            color: black; 
+            margin-top: 8px;
+        }
+
+        /* --- PHÂN TÍCH HÁN HÀN --- */
+        .han-viet-box {
+            display: block; 
+            background: #fdf2e9; 
+            color: black; 
+            padding: 12px; 
+            border-radius: 5px; 
+            font-size: 1.15em; 
+            border: 1px solid #f5cba7;
+        }
+        .han-viet-box span { 
+            font-weight: bold; 
+            color: #d35400; 
+            font-size: 1.1em;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bài tập Trắc nghiệm: 50 Từ vựng B2-C1<br> Chủ đề: Tình yêu & Tình dục (EP50)</h1>
+    <div class="score-banner" id="score-text">Điểm: 0 / 0 (Đã làm: 0/50)</div>
+    <div id="quiz-container"></div>
+</div>
+
+<script>
+// Dữ liệu 50 từ vựng trích xuất từ EP50
+const vocabList = [
+    { kr: "혼전순결", vn: "Trinh tiết trước hôn nhân", detail: "Giữ gìn sự trong trắng, không quan hệ tình dục trước khi kết hôn.", ex_kr: "어떤 사람들은 혼전순결을 지켜야 된다고 이야기합니다.", ex_vn: "Một số người nói rằng phải giữ gìn trinh tiết trước hôn nhân.", han: "<span>혼전</span> (Hôn tiền: trước kết hôn) + <span>순결</span> (Thuần khiết)." },
+    { kr: "성관계", vn: "Quan hệ tình dục", detail: "Hành vi quan hệ thể xác giữa hai người.", ex_kr: "성관계를 하지 않는 게 깨끗한 거고...", ex_vn: "Không quan hệ tình dục là trong sạch và...", han: "<span>성</span> (Tính: giới tính) + <span>관계</span> (Quan hệ)." },
+    { kr: "무분별하다", vn: "Bừa bãi, thiếu suy nghĩ", detail: "Hành động thiếu phán đoán, không biết phân biệt đúng sai, bừa bãi.", ex_kr: "성이라는 거는 무분별하게 즐길 수는 없어요.", ex_vn: "Tình dục không phải là thứ có thể tận hưởng một cách bừa bãi.", han: "<span>무</span> (Vô: không) + <span>분별</span> (Phân biệt) + <span>하다</span>." },
+    { kr: "신중하다", vn: "Thận trọng", detail: "Cẩn thận và suy nghĩ kỹ lưỡng trước khi làm gì.", ex_kr: "성에 있어서는 신중해야 됩니다.", ex_vn: "Trong vấn đề tình dục, cần phải thận trọng.", han: "<span>신</span> (Thận: cẩn thận) + <span>중</span> (Trọng: coi trọng)." },
+    { kr: "성폭행", vn: "Bạo hành tình dục, hiếp dâm", detail: "Hành vi ép buộc quan hệ tình dục trái với ý muốn của nạn nhân.", ex_kr: "성폭행이라는 건 정말 사람에게 큰 트라우마를 남깁니다.", ex_vn: "Bạo hành tình dục thực sự để lại tổn thương tâm lý lớn cho con người.", han: "<span>성</span> (Tính) + <span>폭행</span> (Bạo hành)." },
+    { kr: "트라우마", vn: "Tổn thương tâm lý (Trauma)", detail: "Vết thương lòng hoặc ám ảnh tâm lý sau một cú sốc.", ex_kr: "굉장히 큰 트라우마가 되잖아요.", ex_vn: "Nó trở thành một tổn thương tâm lý rất lớn mà.", han: "🧠 <span>Từ ngoại lai (Trauma).</span>" },
+    { kr: "관대하다", vn: "Khoan dung, cởi mở", detail: "Rộng lượng, dễ dàng chấp nhận hoặc tha thứ cho điều gì đó.", ex_kr: "성에 대해서 관대하게 생각하는 사람들이 많이 생겼어요.", ex_vn: "Đã có nhiều người suy nghĩ cởi mở/rộng lượng hơn về tình dục.", han: "<span>관</span> (Khoan: rộng rãi) + <span>대</span> (Đại: lớn)." },
+    { kr: "노출", vn: "Sự hở hang, phơi bày", detail: "Việc để lộ cơ thể hoặc thông tin ra ngoài.", ex_kr: "어떤 여자 분이 너무 과하게 노출을 한다든지...", ex_vn: "Ví dụ như một người phụ nữ ăn mặc hở hang quá mức...", han: "<span>노</span> (Lộ: phơi bày) + <span>출</span> (Xuất: ra)." },
+    { kr: "스킨십", vn: "Tiếp xúc cơ thể", detail: "Sự đụng chạm, gần gũi về mặt thể xác giữa hai người (Skinship).", ex_kr: "어떤 남자랑 너무 딥하게 스킨십을 하게 되거나...", ex_vn: "Hoặc là có những tiếp xúc cơ thể quá sâu với một người đàn ông nào đó...", han: "✋ <span>Từ Konglish (Skin + ship).</span>" },
+    { kr: "유교", vn: "Nho giáo", detail: "Hệ thống tư tưởng, đạo đức do Khổng Tử sáng lập.", ex_kr: "이런 생각이 어디에서 왔냐면요, 유교라는 곳에서 왔습니다.", ex_vn: "Suy nghĩ này bắt nguồn từ đâu nhỉ, chính là từ Nho giáo.", han: "<span>유</span> (Nho) + <span>교</span> (Giáo: tôn giáo)." },
+    { kr: "경전", vn: "Kinh điển", detail: "Sách ghi lại những lời dạy cốt lõi của một tôn giáo hay hệ tư tưởng.", ex_kr: "이 유교는 유교 경전이 있습니다.", ex_vn: "Nho giáo này thì có kinh điển của Nho giáo.", han: "<span>경</span> (Kinh) + <span>전</span> (Điển)." },
+    { kr: "존중하다", vn: "Tôn trọng", detail: "Đánh giá cao và giữ thái độ đúng mực với người khác.", ex_kr: "내가 자식이면 부모님을 존중해야 된다.", ex_vn: "Nếu là con cái thì phải tôn trọng cha mẹ.", han: "<span>존</span> (Tôn) + <span>중</span> (Trọng)." },
+    { kr: "복종하다", vn: "Phục tùng", detail: "Tuân theo mệnh lệnh của người khác một cách tuyệt đối.", ex_kr: "신하들은 왕에게 복종해야 되겠죠.", ex_vn: "Bề tôi thì phải phục tùng nhà vua chứ.", han: "<span>복</span> (Phục) + <span>종</span> (Tòng: theo)." },
+    { kr: "납작 엎드리다", vn: "Nằm rạp xuống, quy phục", detail: "Cúi rạp người xuống sát đất, biểu hiện sự vâng lời tuyệt đối (nghĩa bóng).", ex_kr: "무조건 아랫사람이면 납작 엎드려라! 이런 거는 아니고요.", ex_vn: "Không phải cứ là người dưới thì phải quy phục rạp mình vô điều kiện đâu.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "차별하다", vn: "Phân biệt đối xử", detail: "Đối xử không công bằng dựa trên giới tính, tuổi tác, v.v.", ex_kr: "남자와 여자를 차별을 하고 있기 보다는...", ex_vn: "Thay vì nói là phân biệt đối xử giữa nam và nữ...", han: "<span>차</span> (Sai: khác biệt) + <span>별</span> (Biệt: phân tách)." },
+    { kr: "남녀칠세부동석", vn: "Nam nữ thụ thụ bất thân", detail: "Thành ngữ Nho giáo: Nam nữ từ 7 tuổi trở lên không được ngồi chung.", ex_kr: "남녀칠세부동석이라는 내용입니다.", ex_vn: "Đó là nội dung về nam nữ 7 tuổi không được ngồi chung.", han: "<span>남녀</span> (Nam nữ) + <span>칠세</span> (Thất tuế) + <span>부</span> (Bất) + <span>동석</span> (Đồng tịch)." },
+    { kr: "생리", vn: "Kinh nguyệt", detail: "Hiện tượng sinh lý hàng tháng của phụ nữ.", ex_kr: "여자는 한 달에 한 번씩 생리를 하기 때문에...", ex_vn: "Vì phụ nữ có kinh nguyệt mỗi tháng một lần nên...", han: "<span>생</span> (Sinh) + <span>리</span> (Lý)." },
+    { kr: "빈혈", vn: "Bệnh thiếu máu", detail: "Tình trạng cơ thể thiếu hồng cầu hoặc sắt.", ex_kr: "피가 부족해서 생기는 병을 빈혈이라고 합니다.", ex_vn: "Căn bệnh phát sinh do thiếu máu được gọi là bệnh thiếu máu.", han: "<span>빈</span> (Bần: nghèo/thiếu) + <span>혈</span> (Huyết: máu)." },
+    { kr: "철분", vn: "Chất sắt", detail: "Chất khoáng cần thiết để tạo máu trong cơ thể.", ex_kr: "철분이라는 영양이 많이 들어간 그런 거를 먹어야 됩니다.", ex_vn: "Phải ăn những thứ chứa nhiều dinh dưỡng gọi là chất sắt.", han: "<span>철</span> (Thiết: sắt) + <span>분</span> (Phân: thành phần)." },
+    { kr: "억압하다", vn: "Kìm nén, áp bức", detail: "Dùng quyền lực để ép buộc, không cho tự do hành động.", ex_kr: "뭔가 못하게 하는 거를 억압한다고 말합니다.", ex_vn: "Việc không cho phép làm gì đó được gọi là kìm nén/áp bức.", han: "<span>억</span> (Ức: đè nén) + <span>압</span> (Áp: ép)." },
+    { kr: "핏줄", vn: "Huyết thống, dòng máu", detail: "Những người cùng huyết thống, quan hệ họ hàng máu mủ.", ex_kr: "나의 핏줄, 그 중에서도 아들로 이어진 핏줄...", ex_vn: "Dòng máu của tôi, mà đặc biệt là huyết thống nối dõi qua con trai...", han: "🌱 <span>Từ thuần Hàn (Mạch máu).</span>" },
+    { kr: "재산", vn: "Tài sản", detail: "Của cải, tiền bạc, đất đai thuộc sở hữu.", ex_kr: "나의 재산 이런 것들이 다 물려줄 수밖에 없게 됩니다.", ex_vn: "Chỉ còn cách để lại toàn bộ tài sản của mình.", han: "<span>재</span> (Tài: tiền của) + <span>산</span> (Sản: sinh ra/của cải)." },
+    { kr: "물려주다", vn: "Truyền lại, để lại", detail: "Để lại tài sản, địa vị cho đời sau.", ex_kr: "확실하게 내 아이에게 나의 재산을 물려주려면...", ex_vn: "Để truyền lại tài sản một cách chắc chắn cho con mình...", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "침략하다", vn: "Xâm lược", detail: "Đem quân đánh chiếm nước khác.", ex_kr: "다른 나라 남자들이 침략을 하러 올 수 있잖아요.", ex_vn: "Đàn ông nước khác có thể đến để xâm lược mà.", han: "<span>침</span> (Xâm: lấn tới) + <span>략</span> (Lược: cướp đoạt)." },
+    { kr: "겁탈", vn: "Sự cưỡng hiếp, làm nhục", detail: "Hành vi dùng vũ lực để cưỡng ép quan hệ (từ cổ/cổ trang).", ex_kr: "강제로 성관계를 하는 거죠. 이렇게 겁탈을 당할 수 있는 위험...", ex_vn: "Đó là làm tình cưỡng ép. Nguy cơ có thể bị cưỡng hiếp như thế...", han: "<span>겁</span> (Kiếp: cướp bóc) + <span>탈</span> (Đoạt: cướp lấy)." },
+    { kr: "저항하다", vn: "Kháng cự, chống cự", detail: "Chống trả lại sức mạnh hoặc áp lực từ bên ngoài.", ex_kr: "강하게 거부하고 저항하다가 죽게 된 사람도 있겠죠.", ex_vn: "Cũng sẽ có những người từ chối quyết liệt, kháng cự rồi chết.", han: "<span>저</span> (Để: cản trở) + <span>항</span> (Kháng: chống lại)." },
+    { kr: "열녀", vn: "Liệt nữ", detail: "Người phụ nữ kiên quyết giữ trinh tiết, thủ tiết vì chồng thời xưa.", ex_kr: "이런 여자들을 열녀라고 불렀습니다.", ex_vn: "Họ gọi những người phụ nữ này là Liệt nữ.", han: "<span>열</span> (Liệt: dữ dội/kiên trinh) + <span>녀</span> (Nữ)." },
+    { kr: "가문", vn: "Gia môn, dòng họ", detail: "Gia đình có truyền thống, dòng tộc.", ex_kr: "이렇게 하면 이 집안, 가문의 명예가 됐겠죠.", ex_vn: "Làm như vậy hẳn sẽ trở thành danh dự của gia đình, gia môn đó.", han: "<span>가</span> (Gia: nhà) + <span>문</span> (Môn: cửa)." },
+    { kr: "명예", vn: "Danh dự", detail: "Sự kính trọng, tiếng tăm tốt đẹp.", ex_kr: "가문의 명예가 됐겠죠.", ex_vn: "Trở thành danh dự của dòng họ.", han: "<span>명</span> (Danh: tên) + <span>예</span> (Dự: khen ngợi)." },
+    { kr: "화려하다", vn: "Hoa lệ, sặc sỡ", detail: "Nổi bật, nhiều màu sắc, đẹp lộng lẫy.", ex_kr: "굉장히 작고 화려한 칼이에요.", ex_vn: "Đó là một con dao rất nhỏ và được trang trí sặc sỡ.", han: "<span>화</span> (Hoa) + <span>려</span> (Lệ: đẹp)." },
+    { kr: "은장도", vn: "Dao bạc (Ngân trang đao)", detail: "Con dao nhỏ bằng bạc thời xưa phụ nữ Hàn hay mang theo để phòng thân hoặc thủ tiết.", ex_kr: "은장도라는 걸 차고 다녔어요.", ex_vn: "Họ mang theo một vật gọi là dao bạc.", han: "<span>은</span> (Ngân: bạc) + <span>장도</span> (Trang đao: dao trang trí)." },
+    { kr: "방어하다", vn: "Phòng ngự, tự vệ", detail: "Chống đỡ, bảo vệ bản thân khỏi sự tấn công.", ex_kr: "나를 방어하는 도구로 사용하기도 했습니다.", ex_vn: "Nó cũng được sử dụng làm công cụ để tự vệ.", han: "<span>방</span> (Phòng) + <span>어</span> (Ngự)." },
+    { kr: "목숨을 끊다", vn: "Tự kết liễu mạng sống", detail: "Tự sát, tự tước đi sinh mạng của mình.", ex_kr: "스스로 목숨을 끊는 용도로 사용하는 겁니다.", ex_vn: "Nó được dùng vào mục đích tự kết liễu mạng sống.", han: "🌱 <span>목숨 (Mạng) + 끊다 (Cắt đứt).</span>" },
+    { kr: "잔인하다", vn: "Tàn nhẫn", detail: "Độc ác, không có lòng thương xót.", ex_kr: "스스로 목숨까지 끊어야 된다고 생각하면 이거 너무 잔인해요.", ex_vn: "Nếu nghĩ rằng phải tự sát thì điều này thật quá tàn nhẫn.", han: "<span>잔</span> (Tàn: tàn bạo) + <span>인</span> (Nhẫn: nhẫn tâm)." },
+    { kr: "피임도구", vn: "Dụng cụ tránh thai", detail: "Các biện pháp, dụng cụ dùng để ngăn ngừa mang thai.", ex_kr: "이제는 피임도구들이 많이 생겼습니다.", ex_vn: "Bây giờ đã có rất nhiều dụng cụ tránh thai.", han: "<span>피</span> (Tị: tránh) + <span>임</span> (Nhâm: mang thai) + <span>도구</span> (Đạo cụ)." },
+    { kr: "친자검사", vn: "Xét nghiệm ADN (xác nhận con ruột)", detail: "Kiểm tra y tế để xác định huyết thống cha/mẹ con.", ex_kr: "친자식인지 검사하는 거라서 친자검사라고 부릅니다.", ex_vn: "Vì là kiểm tra xem có phải con ruột không nên gọi là xét nghiệm ADN.", han: "<span>친</span> (Thân: ruột thịt) + <span>자</span> (Tử: con) + <span>검사</span> (Kiểm tra)." },
+    { kr: "처벌", vn: "Sự xử phạt", detail: "Việc trừng trị người phạm tội theo luật pháp.", ex_kr: "성폭행을 한 사람, 이 사람이 처벌을 받는 게 맞는 거죠.", ex_vn: "Người đã thực hiện hành vi hiếp dâm, người đó bị xử phạt mới là đúng.", han: "<span>처</span> (Xử: giải quyết) + <span>벌</span> (Phạt)." },
+    { kr: "강요하다", vn: "Cưỡng ép, ép buộc", detail: "Dùng quyền lực hoặc sức mạnh ép người khác làm việc họ không muốn.", ex_kr: "남편이 저에게 강요를 한 건 아니지만...", ex_vn: "Tuy chồng không hề ép buộc tôi nhưng...", han: "<span>강</span> (Cường: mạnh) + <span>요</span> (Yêu: yêu cầu)." },
+    { kr: "순수하다", vn: "Thuần khiết, trong sáng", detail: "Không có tạp chất, không có suy nghĩ xấu xa hay toan tính.", ex_kr: "순수하지 못하다 이렇게 생각을 했던 거 같아요.", ex_vn: "Anh ta dường như nghĩ rằng thế là không trong sáng.", han: "<span>순</span> (Thuần: nguyên chất) + <span>수</span> (Tú: đẹp/sạch)." },
+    { kr: "몽정", vn: "Mộng tinh", detail: "Hiện tượng xuất tinh trong lúc ngủ ở nam giới.", ex_kr: "이 아들이 몽정을 했대요.", ex_vn: "Đứa con trai này đã bị mộng tinh.", han: "<span>몽</span> (Mộng: giấc mơ) + <span>정</span> (Tinh: tinh dịch)." },
+    { kr: "발달과정", vn: "Quá trình phát triển", detail: "Các giai đoạn lớn lên và hoàn thiện về thể chất, tâm lý.", ex_kr: "자연스러운 발달과정, 자연스러운 성장 과정도 나쁘다고 생각하게 된 거예요.", ex_vn: "Bà ấy đã nghĩ quá trình phát triển, quá trình trưởng thành tự nhiên là điều xấu.", han: "<span>발달</span> (Phát đạt/Phát triển) + <span>과정</span> (Quá trình)." },
+    { kr: "마니악하다", vn: "Cuồng, kén người xem (Maniac)", detail: "Đam mê mãnh liệt vào một thứ gì đó, hoặc nội dung chỉ dành cho một nhóm nhỏ.", ex_kr: "이 토크쇼가 그냥 좀 마니악한 그런 토크쇼가 아니라...", ex_vn: "Chương trình này không chỉ là dạng kén người xem đâu mà...", han: "🧠 <span>Từ ngoại lai (Maniac).</span>" },
+    { kr: "짓궂다", vn: "Tai quái, tinh nghịch", detail: "Hay trêu đùa quá trớn khiến người khác bối rối.", ex_kr: "원래 남자들이 서로 좀 더 짓궂게 이야기 하잖아요.", ex_vn: "Vốn dĩ đàn ông hay trêu đùa tai quái với nhau hơn mà.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "놀림을 받다", vn: "Bị trêu chọc", detail: "Bị người khác lôi ra làm trò cười.", ex_kr: "정말 많이 놀림을 받는다고 하더라고요.", ex_vn: "Nghe nói là sẽ bị trêu chọc rất nhiều.", han: "🌱 <span>Từ thuần Hàn (놀리다: trêu).</span>" },
+    { kr: "고자", vn: "Kẻ bất lực (Tiếng lóng/Từ cổ)", detail: "Người đàn ông mất khả năng sinh dục.", ex_kr: "남자가 성기능이 없으면 그런 사람을 고자라고 부르거든요.", ex_vn: "Nếu đàn ông không có chức năng sinh dục thì người đó bị gọi là kẻ bất lực.", han: "🌱 <span>Từ thuần Hàn cổ.</span>" },
+    { kr: "괴담", vn: "Chuyện ma, chuyện kinh dị", detail: "Câu chuyện đáng sợ, rùng rợn lưu truyền trong dân gian/mạng.", ex_kr: "그리고 또 그런 괴담도 있었어요.", ex_vn: "Và cũng có cả câu chuyện kinh dị thế này nữa.", han: "<span>괴</span> (Quái: kỳ lạ) + <span>담</span> (Đàm: câu chuyện)." },
+    { kr: "전자발찌", vn: "Vòng chân điện tử", detail: "Thiết bị gắn vào cổ chân tội phạm (đặc biệt là tội phạm tình dục) để theo dõi vị trí.", ex_kr: "범죄자들은 한국에서는 발에다가 전자발찌라는 걸 차거든요.", ex_vn: "Tội phạm ở Hàn Quốc thì sẽ bị đeo một thứ gọi là vòng chân điện tử vào chân.", han: "<span>전자</span> (Điện tử) + <span>발찌</span> (Vòng chân)." },
+    { kr: "추적하다", vn: "Truy vết, theo dõi", detail: "Đi theo dấu vết để tìm ra mục tiêu.", ex_kr: "이거를 추적한다고 해요.", ex_vn: "Việc này được gọi là truy vết.", han: "<span>추</span> (Truy: đuổi theo) + <span>적</span> (Tích: dấu vết)." },
+    { kr: "가치관", vn: "Giá trị quan", detail: "Quan điểm sống, cách nhìn nhận về những gì là quan trọng trong cuộc đời.", ex_kr: "여러분들의 가치관에 맞게 사람을 만나면 됩니다.", ex_vn: "Các bạn cứ gặp người phù hợp với giá trị quan của bản thân là được.", han: "<span>가치</span> (Giá trị) + <span>관</span> (Quan: góc nhìn)." },
+    { kr: "통증", vn: "Cơn đau", detail: "Cảm giác đau đớn trên cơ thể.", ex_kr: "허리에 엄청난 통증이 온다고 얘기를 했어요.", ex_vn: "Anh ta bảo là thắt lưng sẽ bị những cơn đau dữ dội.", han: "<span>통</span> (Thống: đau) + <span>증</span> (Chứng: triệu chứng)." }
+];
+
+// Trộn mảng 50 từ
+vocabList.sort(() => 0.5 - Math.random());
+
+// Tạo cấu trúc câu hỏi
+const quizData = vocabList.map((item, index) => {
+    let pool = vocabList.filter((_, i) => i !== index);
+    pool.sort(() => 0.5 - Math.random());
+    let distractors = [pool[0].vn, pool[1].vn, pool[2].vn];
+    
+    let options = [...distractors, item.vn];
+    options.sort(() => 0.5 - Math.random());
+    
+    return {
+        kr: item.kr,
+        options: options,
+        correctIndex: options.indexOf(item.vn),
+        answerText: item.vn,
+        detail: item.detail,
+        ex_kr: item.ex_kr,
+        ex_vn: item.ex_vn,
+        han: item.han
+    };
+});
+
+let score = 0;
+let answeredCount = 0;
+const container = document.getElementById('quiz-container');
+
+function renderQuiz() {
+    let html = '';
+    quizData.forEach((q, qIndex) => {
+        html += `
+        <div class="question-card" id="q-card-${qIndex}">
+            <div class="q-header">Câu ${qIndex + 1} / 50</div>
+            <div class="q-word">${q.kr}</div>
+            <div class="options" id="opts-${qIndex}">
+                ${q.options.map((opt, oIndex) => `
+                    <button class="opt-btn" onclick="checkAns(${qIndex}, ${oIndex}, this)">${opt}</button>
+                `).join('')}
+            </div>
+            
+            <div class="explanation" id="exp-${qIndex}" style="display:none;">
+                <strong class="correct-ans">✅ Đáp án đúng: ${q.answerText}</strong>
+                <div class="meaning"><em>Giải nghĩa:</em> ${q.detail}</div>
+                
+                <div class="example-box">
+                    <div class="ex-header">
+                        📖 <strong>Ví dụ:</strong> <span class="kr-ex">${q.ex_kr}</span>
+                    </div>
+                    <div class="vn-ex">➔ ${q.ex_vn}</div>
+                </div>
+
+                <div class="han-viet-box">🔍 <strong>Phân tích:</strong> ${q.han}</div>
+            </div>
+        </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+function checkAns(qIndex, selectedIndex, btnElement) {
+    const q = quizData[qIndex];
+    const optionsDiv = document.getElementById(`opts-${qIndex}`);
+    const buttons = optionsDiv.querySelectorAll('.opt-btn');
+    
+    buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+            btn.classList.add('correct');
+        } else if (idx === selectedIndex) {
+            btn.classList.add('wrong');
+        }
+    });
+    
+    answeredCount++;
+    if (selectedIndex === q.correctIndex) {
+        score++;
+    }
+    
+    document.getElementById('score-text').innerText = `Điểm: ${score} / ${answeredCount} (Đã làm: ${answeredCount}/50)`;
+    document.getElementById(`exp-${qIndex}`).style.display = 'block';
+}
+
+window.onload = renderQuiz;
+</script>
+
+</body>
+</html>
